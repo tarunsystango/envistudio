@@ -7,6 +7,12 @@
 ?>
 
 <section class="hero-section" id="hero" data-aos="fade-up">
+    <div class="hero-video-wrapper">
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="<?php echo get_template_directory_uri(); ?>/assets/videos/hero-videp.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+    </div>
     <div class="container">
         <div class="hero-content">
             <h1 id="hero-title" class="hero-title"> Talent and tech that keep you ahead.</h1>
@@ -25,6 +31,40 @@
     </div>  
 </section>
 <style>
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Adjust opacity as needed */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
         
         /* 2. CHARACTER SPANS (Added by JavaScript) */
         .char {
