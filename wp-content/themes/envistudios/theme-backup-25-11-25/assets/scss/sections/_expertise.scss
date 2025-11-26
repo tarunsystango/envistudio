@@ -1,0 +1,99 @@
+// ============================================
+// Expertise Section
+// ============================================
+
+.expertise-section {
+    /* This gives the section enough scroll space for the inner card to pin */
+    min-height: 200vh;
+    position: relative;
+    /* Stacking order: higher z-index ensures newer sections scroll over older ones */
+    
+}
+
+/* THE STICKY CARD ELEMENT */
+.list-item {
+    position: sticky;
+    top: 0; /* This is the key: pins the element to the top of the viewport */
+    height: 100vh; /* Make the card fill the viewport height when pinned */
+    padding: 50px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    color: #fff;
+    border-radius: 2.5em;
+    transform-style: preserve-3d;
+
+}
+
+/* CARD-SPECIFIC STYLES AND COLORS (Simulating the look) */
+.card-1 {
+    background-color: #ffffff; /* White/Light background */
+    color: #333;
+    z-index: 30; /* Ensure this card is initially on top of its background */
+}
+.card-2 {
+    background-color: #f7a0b3; /* Pink background */
+    z-index: 20;
+}
+.card-3 {
+    background-color: #e57373; /* Slightly darker pink/red */
+    z-index: 10;
+}
+
+.card-4 {
+    background-color: #4db6ac; /* Blue/Teal */
+    z-index: 0;
+}
+
+/* TEXT STYLES */
+.expertise-label {
+    background: #fff;
+    color: #333;
+    padding: 5px 15px;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+.list-item h2 {
+    font-size: 5vw;
+    margin: 0 0 20px 0;
+    line-height: 1;
+}
+.list-item p {
+    max-width: 500px;
+    font-size: 1.5em;
+}
+.card-1 h2, .card-1 p {
+    color: #333;
+}
+
+/* The number overlay effect (optional, but adds to the original design) */
+.number-overlay {
+    position: absolute;
+    top: 50%;
+    right: 50px;
+    transform: translateY(-50%);
+    font-size: 15vw;
+    color: rgba(0, 0, 0, 0.05); /* Very light, semi-transparent number */
+    font-weight: 900;
+}
+
+
+.expertise {
+  position: relative;
+  padding: 0 0 $spacing-3xl 0 ;
+  // background: rgba(255, 255, 255, 0.02);
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  
+
+  
+  .expertise-cta {
+    margin-top: $spacing-2xl;
+  }
+}
+

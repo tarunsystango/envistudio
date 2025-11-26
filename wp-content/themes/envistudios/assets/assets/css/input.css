@@ -1,0 +1,25 @@
+  @layer components {
+      .btn1 {
+        @apply inline-flex items-center justify-center px-5 py-2.5 bg-blue-600 text-white font-medium rounded-lg shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 transition;
+      }
+
+      .btn-outline {
+        @apply inline-flex items-center justify-center px-5 py-2.5 border border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-600 hover:text-white transition;
+      }
+
+      .card {
+        @apply bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:shadow-lg transition;
+      }
+
+      .card-header {
+        @apply text-xl font-semibold mb-3 text-gray-800;
+      }
+
+      .card-body {
+        @apply text-gray-600 leading-relaxed;
+      }
+
+      .card-footer {
+        @apply mt-4 flex justify-end;
+      }
+    }

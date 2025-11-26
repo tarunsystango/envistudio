@@ -1,0 +1,78 @@
+// ============================================
+// Testimonials Section
+// ============================================
+
+.testimonials-section {
+  position: relative;
+  padding: $spacing-3xl 0;
+  
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  .testimonial-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: $border-radius-xl;
+    padding: $spacing-2xl;
+    transition: all $transition-base;
+    @include scroll-animate;
+    
+    &:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(14, 165, 233, 0.5);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    
+    .testimonial-quote {
+      margin-bottom: $spacing-md;
+      color: $color-primary;
+      opacity: 0.5;
+    }
+    
+    .testimonial-text {
+      font-size: $font-size-lg;
+      line-height: 1.8;
+      color: $color-white;
+      margin-bottom: $spacing-lg;
+      font-style: italic;
+      position: relative;
+      
+      &::before {
+        content: '"';
+        font-size: 4rem;
+        line-height: 1;
+        color: $color-primary;
+        opacity: 0.2;
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        font-family: Georgia, serif;
+      }
+    }
+    
+    .testimonial-author {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: $spacing-md;
+      
+      .testimonial-name {
+        font-weight: $font-weight-semibold;
+        color: $color-white;
+        margin-bottom: $spacing-xs;
+      }
+      
+      .testimonial-company {
+        color: $color-gray-400;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+}
+

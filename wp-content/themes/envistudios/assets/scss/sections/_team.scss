@@ -1,0 +1,123 @@
+// ============================================
+// Team Section
+// ============================================
+
+.team-section {
+  position: relative;
+  padding: $spacing-3xl 0;
+  background: rgba(255, 255, 255, 0.02);
+  
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    @include respond-to(xl) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .team-member {
+      text-align: center;
+      @include scroll-animate;
+      
+      .member-image {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: $border-radius-xl;
+        overflow: hidden;
+        margin-bottom: $spacing-md;
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform $transition-slow;
+        }
+        
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+          opacity: 0;
+          transition: opacity $transition-base;
+        }
+        
+        .member-social {
+          position: absolute;
+          bottom: $spacing-md;
+          left: 50%;
+          transform: translateX(-50%);
+          display: flex;
+          gap: $spacing-sm;
+          opacity: 0;
+          transition: opacity $transition-base;
+          z-index: 1;
+          
+          a {
+            width: 40px;
+            height: 40px;
+            @include flex-center;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: $border-radius-full;
+            color: $color-white;
+            transition: all $transition-base;
+            
+            &:hover {
+              background: $color-primary;
+              transform: translateY(-5px);
+            }
+          }
+        }
+      }
+      
+      &:hover {
+        .member-image {
+          img {
+            transform: scale(1.1);
+          }
+          
+          &::after {
+            opacity: 1;
+          }
+          
+          .member-social {
+            opacity: 1;
+          }
+        }
+      }
+      
+      .member-name {
+        font-size: $font-size-xl;
+        margin-bottom: $spacing-xs;
+      }
+      
+      .member-role {
+        color: $color-primary;
+        font-size: $font-size-base;
+        font-weight: $font-weight-medium;
+      }
+      
+      .member-bio {
+        color: $color-gray-400;
+        font-size: $font-size-sm;
+        margin-top: $spacing-sm;
+        line-height: 1.6;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,65 @@
+// ============================================
+// Expertise Section
+// ============================================
+
+.expertise-section {
+  /* This gives the section enough scroll space for the inner card to pin */
+  // min-height: 200vh;
+  position: relative;
+  /* Stacking order: higher z-index ensures newer sections scroll over older ones */
+
+}
+
+.expertise-card {
+  background-color: $gray-850;
+}
+
+/* THE STICKY CARD ELEMENT */
+
+.list-item {
+  margin-bottom: 2rem;
+  // position: sticky;
+  // top: 0; /* This is the key: pins the element to the top of the viewport */
+  // min-height: 60vh; /* Make the card fill the viewport height when pinned */
+  // padding: 50px;
+  // box-sizing: border-box;
+  // display: flex;
+  // flex-direction: column;
+  // justify-content: center;
+  // align-items: flex-start;
+  // color: #fff;
+  // border-radius: 2.5em;
+  // transform-style: preserve-3d;
+
+}
+
+
+/* TEXT STYLES */
+
+/* The number overlay effect (optional, but adds to the original design) */
+.number-overlay {
+  position: absolute;
+  top: 50%;
+  right: 50px;
+  transform: translateY(-50%);
+  font-size: 11vw;
+  color: rgba(0, 0, 0, 0.05);
+  /* Very light, semi-transparent number */
+  font-weight: 900;
+}
+
+
+.expertise {
+  position: relative;
+  padding: 0 0 $spacing-3xl 0;
+  // background: rgba(255, 255, 255, 0.02);
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+
+
+
+  .expertise-cta {
+    margin-top: $spacing-2xl;
+  }
+}

@@ -1,0 +1,171 @@
+// ============================================
+// Portfolio Section
+// ============================================
+
+.portfolio-section {
+  position: relative;
+  padding: $spacing-3xl 0;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: $spacing-3xl;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    
+    * {
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+  }
+  
+  .portfolio-grid {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    visibility: visible !important;
+    opacity: 1 !important;
+    
+    &.portfolio-grid--single {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    @include respond-to(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include respond-to(lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .portfolio-item {
+      visibility: visible !important;
+      opacity: 1 !important;
+      display: block !important;
+      
+      &.portfolio-item--featured {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+  
+  .portfolio-card--detailed {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    visibility: visible !important;
+    opacity: 1 !important;
+    
+    @include respond-to(lg) {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+    
+    .portfolio-card__image,
+    .portfolio-card__image-wrapper {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: block !important;
+      visibility: visible !important;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: $border-radius-xl;
+        display: block !important;
+        visibility: visible !important;
+      }
+    }
+    
+    .portfolio-card__image-placeholder {
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+    
+    .portfolio-card__content {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      
+      * {
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+      
+      .portfolio-card__title {
+        font-size: $font-size-3xl;
+        font-weight: $font-weight-bold;
+        margin-bottom: $spacing-sm;
+        color: $color-white;
+      }
+      
+      .portfolio-card__subtitle {
+        font-size: $font-size-lg;
+        color: $color-primary;
+        margin-bottom: $spacing-md;
+        font-weight: $font-weight-medium;
+      }
+      
+      .portfolio-card__description {
+        color: $color-gray-300;
+        line-height: 1.8;
+        margin-bottom: $spacing-md;
+        font-size: $font-size-base;
+        
+        &:last-of-type {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+  
+  .portfolio-cta {
+    text-align: center;
+    margin-top: $spacing-3xl;
+  }
+}
+
+.stats-section {
+  padding: $spacing-3xl 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-2xl;
+    
+    @include respond-to(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .stat-item {
+      text-align: center;
+      @include scroll-animate;
+      
+      .stat-number {
+        font-size: clamp($font-size-4xl, 5vw, $font-size-6xl);
+        font-weight: $font-weight-extrabold;
+        @include gradient-text($color-primary, $color-accent);
+        margin-bottom: $spacing-xs;
+        display: block;
+      }
+      
+      .stat-label {
+        font-size: $font-size-base;
+        color: $color-gray-400;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+    }
+  }
+}
+

@@ -1,0 +1,93 @@
+// ============================================
+// Buttons
+// ============================================
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-sm $spacing-md;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-base;
+  border-radius: 50px;
+  transition: all $transition-base;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .1);
+    transform: translate(-50%, -50%) scale(0);
+    transition: all ease 0.4s;
+    width: 300px;
+    height: 300px;
+    transform-origin: center;
+  }
+  
+  &:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  
+  span {
+    position: relative;
+    z-index: 1;
+  }
+  
+  // Primary button
+  &--primary {
+    background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+    color: $color-white;
+    
+    &:hover {
+      // transform: translateY(-2px);
+      // box-shadow: 0 10px 30px rgba(14, 165, 233, 0.4);
+      background: $color-white;
+      color: $color-black;
+    }
+  }
+  
+  // Secondary button
+  &--secondary {
+    background: transparent;
+    color: $color-white;
+    border: 2px solid $color-white;
+    
+    &:hover {
+      background: $color-white;
+      color: $color-black;
+      transform: translateY(-2px);
+    }
+  }
+  
+  // Outline button
+  &--outline {
+    background: transparent;
+    color: $color-primary;
+    border: 2px solid $color-primary;
+    
+    &:hover {
+      background: $color-primary;
+      color: $color-white;
+    }
+  }
+  
+  // Large button
+  &--large {
+    padding: $spacing-lg $spacing-2xl;
+    font-size: $font-size-lg;
+  }
+  
+  // Small button
+  &--small {
+    padding: $spacing-xs $spacing-md;
+    font-size: $font-size-sm;
+  }
+}
+

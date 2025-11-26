@@ -1,0 +1,42 @@
+// ============================================
+// Scroll Indicator
+// ============================================
+
+.scroll-indicator {
+  position: absolute;
+  bottom: $spacing-xl;
+  left: 50%;
+  transform: translateX(-50%);
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-xs;
+  color: $color-gray-400;
+  font-size: $font-size-sm;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  animation: scrollBounce 2s infinite;
+  cursor: pointer;
+  
+  &::after {
+    content: '↓';
+    font-size: $font-size-2xl;
+    margin-top: $spacing-xs;
+  }
+  
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+@keyframes scrollBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
