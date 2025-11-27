@@ -6,9 +6,9 @@
  */
 ?>
 
-<section class="bg-gray-900 py-16 sm:py-24" id="services" data-aos="fade-up">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
+<section class="bg-gray-900 py-16 px-4 2xl:px-0 sm:py-24" id="services" data-aos="fade-up">
+  <!-- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> -->
+  <div class="container mx-auto">
     <!-- Section Header -->
     <div class="mb-12 sm:mb-16">
       <p class="section-label text-sm uppercase tracking-widest text-gray-400 mb-2">Our Services</p>
@@ -137,5 +137,6 @@
       
     </div>
   </div>
+  <!-- </div> -->
 </section>
 

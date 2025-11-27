@@ -7,9 +7,9 @@
 ?>
 
 <section class="contact-section section-padding" id="contact" data-aos="fade-up">
-    <div class="container">
+    <div class="container mx-auto">
         <div class="contact-content contact-content--centered">
-            <div class="mb-12 sm:mb-16">
+            <div class="mb-0 sm:mb-16">
                 <p class="section-label text-sm uppercase tracking-widest text-gray-400 mb-2">Contact</p>
                 <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white !leading-[1.1]">
                     <span class="text-yellow-400">Tell us</span> what you're building.

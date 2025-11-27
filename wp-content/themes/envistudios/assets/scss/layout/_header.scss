@@ -11,7 +11,12 @@
   width: 100%;
   transition: all ease 0.45s;
   position: absolute;
-
+  width: calc(100% - 32px);
+  margin-left: 16px;
+  margin-right: 16px;
+  @media only screen and (max-width: ($breakpoint-2xl)) {
+    margin-top: 1rem;
+  }
   // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   .navbar-bg {
     position: absolute;
@@ -30,6 +35,9 @@
 
   .header-inner {
     padding: 0.5rem 2rem;
+    @media only screen and (max-width: ($breakpoint-lg - 1px)) {
+      padding: 0.5rem 1rem;
+    }
   }
 
   &.scrolled {
@@ -38,7 +46,11 @@
     position: fixed;
     transform: translateY(-100%);
     transition: none;
-
+    @media only screen and (max-width: ($breakpoint-2xl)) {
+      width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
     .navbar-bg {
       background: hsla(0, 0%, 100%, .03);
       backdrop-filter: blur(18px);
@@ -115,26 +127,43 @@
   }
 }
 
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
+.mobile-menu-wrapper {
+  position: relative;
+}
+
 .mobile-menu-toggle {
   @include flex-center;
   flex-direction: column;
   gap: 5px;
-  width: 30px;
-  height: 30px;
-  z-index: 100;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  z-index: 1200;
+  transition: background $transition-base, border-color $transition-base;
 
   .hamburger-line {
-    width: 100%;
+    width: 18px;
     height: 2px;
     background: $color-white;
     transition: all $transition-base;
     border-radius: 2px;
   }
 
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
   &.active {
     .hamburger-line {
       &:nth-child(1) {
-        transform: rotate(45deg) translate(7px, 7px);
+        transform: translateY(7px) rotate(45deg);
       }
 
       &:nth-child(2) {
@@ -142,30 +171,177 @@
       }
 
       &:nth-child(3) {
-        transform: rotate(-45deg) translate(7px, -7px);
+        transform: translateY(-7px) rotate(-45deg);
       }
     }
   }
 }
 
-.mobile-menu-wrapper {
-  position: relative;
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 8, 15, 0.96);
+  backdrop-filter: blur(28px);
+  padding: 32px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-24px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+  pointer-events: none;
+  z-index: 1100;
+  color: $color-white;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacing-md;
+  }
+
+  &__logo {
+    color: $color-white;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    letter-spacing: -0.5px;
+  }
+
+  &__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-bottom: $spacing-lg;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+
+    li {
+      display: block;
+
+      a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: $font-size-xl;
+        font-weight: $font-weight-medium;
+        color: inherit;
+        padding-bottom: $spacing-sm;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: color $transition-base, border-color $transition-base;
+
+        &:hover {
+          color: $color-primary;
+          border-color: rgba(255, 222, 89, 0.4);
+        }
+      }
+    }
+  }
+
+  &__cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  &__footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: $spacing-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+    margin-top: auto;
+  }
+
+  &__tagline {
+    font-size: $font-size-base;
+    opacity: 0.8;
+    margin: 0;
+  }
+
+  &__social {
+    display: flex;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+
+    a {
+      font-size: $font-size-sm;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.75);
+      transition: color $transition-base;
+
+      &:hover {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &-close {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.04);
+    color: $color-white;
+    cursor: pointer;
+    position: relative;
+    @include flex-center;
+    transition: background $transition-base, border-color $transition-base;
+
+    span {
+      position: absolute;
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 2px;
+
+      &:first-child {
+        transform: rotate(45deg);
+      }
+
+      &:last-child {
+        transform: rotate(-45deg);
+      }
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+.mobile-menu-wrapper.active {
+  .mobile-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
 }
 
 // Mobile menu styles
-@include respond-to(md) {
+@include respond-to(lg) {
 
-  .navbar ul,
-  .mobile-menu {
-    display: flex !important;
-  }
+  // .navbar ul,
+  // .mobile-menu {
+  //   display: flex !important;
+  // }
 
   .mobile-menu-wrapper {
     display: none;
   }
 }
 
-@media (max-width: $breakpoint-md - 1px) {
+@media (max-width: ($breakpoint-lg - 1px)) {
   .mobile-menu-wrapper {
     display: block;
   }
@@ -173,34 +349,17 @@
   .navbar ul {
     display: none;
   }
+  
+
+  .navbar .mobile-menu__body ul {
+    display: block;
+  }
+
+  .navbar ul.active {
+    display: block;
+  }
 
   .mobile-menu {
-    position: fixed;
-    top: 80px;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.98);
-    backdrop-filter: blur(20px);
-    flex-direction: column;
-    padding: $spacing-xl;
-    gap: $spacing-lg;
-    transform: translateX(-100%);
-    transition: transform $transition-base;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    max-height: calc(100vh - 80px);
-    overflow-y: auto;
-    z-index: 1000;
-
-    &.active {
-      transform: translateX(0);
-    }
-
-    li {
-      a {
-        font-size: $font-size-lg;
-        padding: $spacing-sm 0;
-        display: block;
-      }
-    }
+    display: flex;
   }
 }

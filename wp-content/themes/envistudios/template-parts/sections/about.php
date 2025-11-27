@@ -6,12 +6,12 @@
  */
 ?>
 <section class="about-section section-padding" id="why-envi" data-aos="fade-up">
-    <div class="container">
+    <div class="container mx-auto">
         <!-- Section Header -->
-        <div class="mb-12 sm:mb-16 text-center">
+        <div class="mb-12 sm:mb-16 text-center about-section-header">
         <p class="section-label text-sm uppercase tracking-widest text-gray-400 mb-2">About</p>
         <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white">
-            <span class="text-yellow-400">Why</span> People Choose
+            <span class="text-yellow-400 ">Why</span> People Choose
         </h2>
         <p class="mt-4 text-xl text-gray-300 max-w-3xl mx-auto">
             Helping businesses achieve goals. Solving people's problems.
@@ -19,7 +19,7 @@
         </div>
         
 
-        <div class="px-10 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-6 why-choose-inner content-center">
+        <div class="px-0 lg:px-4 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  gap-6 why-choose-inner content-center">
             <!-- Card 1 -->
              
         <div class="rounded-2xl p-6 flex flex-col shadow-lg border-gray-800 hover:border-yellow-500">
@@ -376,6 +376,14 @@
 .value-item.open .toggle-icon span:last-child {
     /* Horizontal line rotated to form the 'minus' */
     transform: translateY(-50%) rotate(-45deg);
+}
+.about-section-header{
+    margin: 0 16px;
+}
+@media only screen and (max-width: 768px){
+    .about-section{
+        padding: 48px 16px;
+    }
 }
 </style>
 <script>

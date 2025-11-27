@@ -9,11 +9,29 @@
 <section class="section-padding" id="testimonials">
     <div class="container">
         <!-- Section Header -->
-        <div class="mb-12 sm:mb-16 text-center">
-        <p class="section-label text-sm uppercase tracking-widest text-gray-400 mb-2">Testimonial</p>
-        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white">
-            <span class="text-yellow-400">Trusted by </span>  +20 Founders
-        </h2>
+        <div class="mb-0 sm:mb-16 px-4 lg:px-0">
+        <div class="text-center">
+            <p class="section-label text-sm uppercase tracking-widest text-gray-400 mb-2">Testimonial</p>
+            <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white">
+                <span class="text-yellow-400">Trusted by </span>  +20 Founders
+            </h2>
+        </div>
+        <!-- Slider Controls - Only visible on mobile/tablet -->
+        <div class="testimonial-slider-controls" style="display: none;">
+            <div class="slider-nav-container">
+                <div class="slider-nav-line"></div>
+                <button type="button" class="testimonial-nav-btn testimonial-prev" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button type="button" class="testimonial-nav-btn testimonial-next" aria-label="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
         </div>
         <div class="cards_stack_wrapper">
             <div class="card_item card-dark" data-index="0">
@@ -96,6 +114,69 @@
     </div>
 </section>
 
+<script>
+// Direct initialization for testimonials slider on mobile/tablet
+jQuery(document).ready(function($) {
+    function initTestimonialsSlider() {
+        const wrapper = $('.cards_stack_wrapper');
+        if (!wrapper.length) return;
+        
+        // Check if mobile/tablet (max-width: 1023px)
+        const isMobile = window.innerWidth <= 1023;
+        
+        if (isMobile) {
+            // Show the custom navigation controls
+            $('.testimonial-slider-controls').show();
+            
+            // Initialize slider if not already initialized
+            if (!wrapper.hasClass('slick-initialized')) {
+                if (typeof $.fn.slick !== 'undefined') {
+                    wrapper.addClass('mobile-slider');
+                    
+                    // Destroy any existing slider first
+                    if (wrapper.hasClass('slick-initialized')) {
+                        wrapper.slick('unslick');
+                    }
+                    
+                    // Use custom arrows from header
+                    wrapper.slick({
+                        slidesToShow: 1,
+                        slidesToScroll: 1,
+                        autoplay: false,
+                        dots: false,
+                        arrows: true,
+                        infinite: true,
+                        speed: 500,
+                        fade: false,
+                        cssEase: 'ease-in-out',
+                        adaptiveHeight: true,
+                        prevArrow: $('.testimonial-prev'),
+                        nextArrow: $('.testimonial-next')
+                    });
+                }
+            }
+        } else {
+            // Desktop - hide controls and destroy slider if exists
+            $('.testimonial-slider-controls').hide();
+            if (wrapper.hasClass('slick-initialized')) {
+                wrapper.slick('unslick');
+                wrapper.removeClass('mobile-slider');
+            }
+        }
+    }
+    
+    // Initialize on load
+    initTestimonialsSlider();
+    
+    // Reinitialize on resize
+    let resizeTimer;
+    $(window).on('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(initTestimonialsSlider, 250);
+    });
+});
+</script>
+
 <style>
     /* Card Stack Wrapper - Adjusted width */
         .cards_stack_wrapper {
@@ -152,4 +233,208 @@
         .founder-info { line-height: 1.3; }
         .founder-name { font-weight: 700; font-size: 1.1rem; }
         .founder-title { font-size: 0.9rem; opacity: 0.8; }
+
+        /* Slider Controls in Header */
+        .testimonial-slider-controls {
+            display: none;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .slider-nav-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .testimonial-nav-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .testimonial-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .testimonial-nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .testimonial-nav-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: #ffffff;
+            fill: none;
+        }
+
+        .slider-nav-line {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin-left: 10px;
+        }
+
+        @media (max-width: 767px) {
+            .slider-nav-line {
+                width: 100%;
+            }
+        }
+
+        /* Tablet and Mobile Styles - Convert to Slider */
+        @media (max-width: 1023px) {
+            .cards_stack_wrapper {
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                margin: 60px auto 0;
+                cursor: default;
+                perspective: none;
+                transform-style: flat;
+                position: relative;
+                overflow: visible;
+            }
+
+            .card_item {
+                position: relative !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 500px;
+                padding: 40px;
+                margin: 0 !important;
+                transform: none !important;
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: block !important;
+                left: auto !important;
+                top: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+                z-index: auto !important;
+            }
+
+            /* Reset any GSAP transforms on mobile/tablet */
+            .cards_stack_wrapper.mobile-slider .card_item,
+            .cards_stack_wrapper.slick-initialized .card_item {
+                transform: none !important;
+                position: relative !important;
+                left: auto !important;
+                top: auto !important;
+                right: auto !important;
+                bottom: auto !important;
+            }
+            
+            /* Hide all cards except active one before slider initializes */
+            .cards_stack_wrapper.mobile-slider .card_item:not(:first-child) {
+                display: none !important;
+            }
+            
+            /* Show all slides when slick is initialized */
+            .cards_stack_wrapper.slick-initialized .card_item {
+                display: block !important;
+            }
+
+            /* Slick slider overrides */
+            .cards_stack_wrapper.slick-slider {
+                overflow: hidden;
+                position: relative;
+                padding: 0;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-list {
+                padding: 0;
+                overflow: hidden;
+                position: relative;
+                display: block;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-slide {
+                padding: 0 15px;
+                float: left;
+                height: 100%;
+                min-height: 1px;
+                display: block;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-track {
+                position: relative;
+                left: 0;
+                top: 0;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-track:before,
+            .cards_stack_wrapper.slick-slider .slick-track:after {
+                display: table;
+                content: '';
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-track:after {
+                clear: both;
+            }
+
+            /* Hide default slick arrows - we use custom ones in header */
+            .cards_stack_wrapper.slick-slider .slick-prev,
+            .cards_stack_wrapper.slick-slider .slick-next {
+                display: none !important;
+            }
+
+            /* Hide dots - only arrows are used for navigation */
+            .cards_stack_wrapper.slick-slider .slick-dots {
+                display: none !important;
+            }
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 767px) {
+            .cards_stack_wrapper {
+                max-width: 100%;
+                margin: 40px auto 0;
+                padding: 0;
+            }
+
+            .card_item {
+                min-height: 450px;
+                padding: 30px;
+            }
+
+            .quote {
+                font-size: 1.3rem;
+            }
+
+            /* Adjust arrows for mobile - keep them visible inside */
+            .cards_stack_wrapper.slick-slider .slick-prev,
+            .cards_stack_wrapper.slick-slider .slick-next {
+                width: 45px;
+                height: 45px;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-prev svg,
+            .cards_stack_wrapper.slick-slider .slick-next svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-prev {
+                left: 5px !important;
+            }
+
+            .cards_stack_wrapper.slick-slider .slick-next {
+                right: 5px !important;
+            }
+        }
 </style>

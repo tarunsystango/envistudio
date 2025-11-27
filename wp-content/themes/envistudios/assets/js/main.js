@@ -442,31 +442,55 @@ function initSmoothScroll() {
  * Mobile menu toggle
  */
 function initMobileMenu() {
-    const menuToggle = document.querySelector('.mobile-menu-toggle');
-    const navMenu = document.querySelector('.navbar ul') || document.querySelector('.mobile-menu');
+    const menuWrapper = document.querySelector('.mobile-menu-wrapper');
+    if (!menuWrapper) return;
 
-    if (menuToggle && navMenu) {
-        menuToggle.addEventListener('click', (e) => {
+    const menuToggle = menuWrapper.querySelector('.mobile-menu-toggle');
+    const mobileMenu = menuWrapper.querySelector('.mobile-menu');
+    const closeButton = menuWrapper.querySelector('.mobile-menu-close');
+
+    if (!(menuToggle && mobileMenu)) return;
+
+    const setExpanded = (isExpanded) => {
+        menuToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        mobileMenu.setAttribute('aria-hidden', isExpanded ? 'false' : 'true');
+    };
+
+    setExpanded(false);
+
+    const closeMenu = () => {
+        menuToggle.classList.remove('active');
+        menuWrapper.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.classList.remove('mobile-menu-open');
+        setExpanded(false);
+    };
+
+    menuToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const shouldOpen = !menuWrapper.classList.contains('active');
+        menuToggle.classList.toggle('active', shouldOpen);
+        menuWrapper.classList.toggle('active', shouldOpen);
+        mobileMenu.classList.toggle('active', shouldOpen);
+        document.body.classList.toggle('mobile-menu-open', shouldOpen);
+        setExpanded(shouldOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!menuWrapper.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    const menuLinks = mobileMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
+
+    if (closeButton) {
+        closeButton.addEventListener('click', (e) => {
             e.stopPropagation();
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            }
-        });
-
-        // Close menu when clicking a link
-        const menuLinks = navMenu.querySelectorAll('a');
-        menuLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
+            closeMenu();
         });
     }
 }
@@ -762,97 +786,243 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // Testimonial JS 
-document.addEventListener('DOMContentLoaded', () => {
-    const cards = gsap.utils.toArray('.card_item');
-    const numCards = cards.length;
-    const animationDuration = 0.6;
-    const easeType = "power3.out";
-    let currentHoveredCard = null;
+(function() {
+    'use strict';
+    
+    const wrapper = document.querySelector('.cards_stack_wrapper');
+    if (!wrapper) return;
 
-    // Function to generate a random number within a range
-    function random(min, max) {
-        return Math.random() * (max - min) + min;
+    // Get cards - use querySelectorAll for better compatibility
+    const cards = wrapper.querySelectorAll('.card_item');
+    if (cards.length === 0) return;
+
+    // Check if we're on tablet or mobile device (max-width: 1023px)
+    function isTabletOrMobile() {
+        return window.innerWidth <= 1023 || window.matchMedia('(max-width: 1023px)').matches;
     }
 
-    // --- Configuration for UNARRANGED Default Stack ---
-    const defaultXRange = 180;
-    const defaultYRange = 100;
-    const defaultRotationRange = 10;
-    const defaultScaleRange = 0.05;
+    // Initialize slider on tablet and mobile
+    function initMobileSlider() {
+        // Check for jQuery and Slick
+        if (typeof jQuery === 'undefined' || typeof jQuery.fn.slick === 'undefined') {
+            return false;
+        }
+        
+        const $ = jQuery;
+        wrapper.classList.add('mobile-slider');
+        
+        // Reset any GSAP transforms and inline styles
+        cards.forEach(card => {
+            if (typeof gsap !== 'undefined' && gsap.set) {
+                gsap.set(card, { clearProps: 'all' });
+            }
+            // Force reset positioning
+            card.style.position = '';
+            card.style.transform = '';
+            card.style.opacity = '';
+            card.style.visibility = '';
+            card.style.display = '';
+            card.style.left = '';
+            card.style.top = '';
+            card.style.right = '';
+            card.style.bottom = '';
+            card.style.zIndex = '';
+        });
+        
+        // Check if already initialized
+        if ($(wrapper).hasClass('slick-initialized')) {
+            $(wrapper).slick('unslick');
+        }
+        
+            // Initialize Slick slider
+            $(wrapper).slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: false,
+                dots: false,
+                arrows: true,
+                infinite: true,
+                speed: 500,
+                fade: false,
+                cssEase: 'ease-in-out',
+                adaptiveHeight: true,
+                prevArrow: '<button type="button" class="slick-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>',
+                nextArrow: '<button type="button" class="slick-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>'
+            });
+        
+        return true;
+    }
 
+    // Destroy slider and reinitialize card stack
+    function destroySlider() {
+        const $ = typeof jQuery !== 'undefined' ? jQuery : null;
+        if ($ && typeof $.fn.slick !== 'undefined') {
+            if ($(wrapper).hasClass('slick-initialized')) {
+                $(wrapper).slick('unslick');
+            }
+            wrapper.classList.remove('mobile-slider');
+        }
+    }
 
-    // Function to set the NEW, UNARRANGED default state
-    function setDefaultStack() {
-        cards.forEach((card, i) => {
-            gsap.to(card, {
-                x: random(-defaultXRange, defaultXRange),
-                y: random(-defaultYRange, defaultYRange),
-                rotation: random(-defaultRotationRange, defaultRotationRange),
-                scale: random(1 - defaultScaleRange, 1 + defaultScaleRange),
-                z: 0.01, // FIX 2: Apply a tiny, non-zero Z value to trigger stable 3D rendering context
-                zIndex: 50 - i * 10,
+    // Desktop card stack functionality
+    function initCardStack() {
+        if (typeof gsap === 'undefined' || !gsap) return;
+        
+        const numCards = cards.length;
+        const animationDuration = 0.6;
+        const easeType = "power3.out";
+        let currentHoveredCard = null;
+
+        // Function to generate a random number within a range
+        function random(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        // --- Configuration for UNARRANGED Default Stack ---
+        const defaultXRange = 180;
+        const defaultYRange = 100;
+        const defaultRotationRange = 10;
+        const defaultScaleRange = 0.05;
+
+        // Function to set the NEW, UNARRANGED default state
+        function setDefaultStack() {
+            cards.forEach((card, i) => {
+                gsap.to(card, {
+                    x: random(-defaultXRange, defaultXRange),
+                    y: random(-defaultYRange, defaultYRange),
+                    rotation: random(-defaultRotationRange, defaultRotationRange),
+                    scale: random(1 - defaultScaleRange, 1 + defaultScaleRange),
+                    z: 0.01,
+                    zIndex: 50 - i * 10,
+                    duration: animationDuration,
+                    ease: easeType,
+                    overwrite: true
+                });
+            });
+        }
+
+        // --- Configuration for Hover State ---
+        const hoveredCardOffsetZ = 100;
+        const otherCardsSpreadX = 250;
+        const otherCardsRotation = 10;
+
+        // Function to handle the hover effect on a specific card
+        function handleCardHover(hoveredCard) {
+            if (currentHoveredCard === hoveredCard) return;
+            currentHoveredCard = hoveredCard;
+
+            const hoveredIndex = parseInt(hoveredCard.dataset.index);
+
+            gsap.to(cards, {
                 duration: animationDuration,
                 ease: easeType,
-                overwrite: true
+                overwrite: true,
+                x: (i) => {
+                    if (i === hoveredIndex) {
+                        return 0;
+                    } else if (i < hoveredIndex) {
+                        return (i - hoveredIndex) * otherCardsSpreadX - 50;
+                    } else {
+                        return (i - hoveredIndex) * otherCardsSpreadX + 50;
+                    }
+                },
+                y: 0,
+                z: (i) => i === hoveredIndex ? hoveredCardOffsetZ : -1,
+                rotation: (i) => i === hoveredIndex ? 0 : (i < hoveredIndex ? -otherCardsRotation : otherCardsRotation),
+                scale: (i) => i === hoveredIndex ? 1 : 0.9,
+                zIndex: (i) => i === hoveredIndex ? 100 : (50 - i * 5),
+                stagger: {
+                    each: 0.03,
+                    from: "center",
+                    grid: [1, numCards]
+                }
             });
+        }
+
+        // --- Event Listeners ---
+        cards.forEach((card) => {
+            card.addEventListener('mouseenter', () => handleCardHover(card));
         });
+
+        // When mouse leaves the entire wrapper, revert to UNARRANGED default stack
+        wrapper.addEventListener('mouseleave', () => {
+            currentHoveredCard = null;
+            setDefaultStack();
+        });
+
+        // Initial setup: display cards in their NEW, UNARRANGED default state
+        setDefaultStack();
     }
 
-    // --- Configuration for Hover State ---
-    // FIX 3: Changed the hover Z offset to a less problematic value (e.g., 100px) 
-    // and maintained the requested Z=0 for non-hovered cards (z: -1)
-    const hoveredCardOffsetZ = 100;
-    const otherCardsSpreadX = 250;
-    const otherCardsRotation = 10;
-
-    // Function to handle the hover effect on a specific card
-    function handleCardHover(hoveredCard) {
-        if (currentHoveredCard === hoveredCard) return;
-        currentHoveredCard = hoveredCard;
-
-        const hoveredIndex = parseInt(hoveredCard.dataset.index);
-
-        gsap.to(cards, {
-            duration: animationDuration,
-            ease: easeType,
-            overwrite: true,
-
-            x: (i) => {
-                if (i === hoveredIndex) {
-                    return 0;
-                } else if (i < hoveredIndex) {
-                    return (i - hoveredIndex) * otherCardsSpreadX - 50;
+    // Initialize based on screen size using jQuery ready
+    if (typeof jQuery !== 'undefined') {
+        jQuery(document).ready(function($) {
+            if (isTabletOrMobile()) {
+                // For mobile/tablet, initialize slider
+                if (typeof $.fn.slick !== 'undefined') {
+                    initMobileSlider();
                 } else {
-                    return (i - hoveredIndex) * otherCardsSpreadX + 50;
+                    // Wait a bit for Slick to load
+                    setTimeout(function() {
+                        if (typeof $.fn.slick !== 'undefined') {
+                            initMobileSlider();
+                        }
+                    }, 300);
                 }
-            },
-            y: 0,
-            z: (i) => i === hoveredIndex ? hoveredCardOffsetZ : -1, // FIX 4: Use 100px for pop and -1px for others
-            rotation: (i) => i === hoveredIndex ? 0 : (i < hoveredIndex ? -otherCardsRotation : otherCardsRotation),
-            scale: (i) => i === hoveredIndex ? 1 : 0.9,
-            zIndex: (i) => i === hoveredIndex ? 100 : (50 - i * 5),
-            stagger: {
-                each: 0.03,
-                from: "center",
-                grid: [1, numCards]
+            } else {
+                // Desktop - initialize card stack
+                if (typeof gsap !== 'undefined') {
+                    initCardStack();
+                }
+            }
+        });
+    } else {
+        // Fallback if jQuery not available yet
+        document.addEventListener('DOMContentLoaded', function() {
+            if (isTabletOrMobile()) {
+                window.addEventListener('load', function() {
+                    if (typeof jQuery !== 'undefined' && typeof jQuery.fn.slick !== 'undefined') {
+                        initMobileSlider();
+                    }
+                });
+            } else {
+                if (typeof gsap !== 'undefined') {
+                    initCardStack();
+                }
             }
         });
     }
 
-    // --- Event Listeners ---
-    cards.forEach((card) => {
-        card.addEventListener('mouseenter', () => handleCardHover(card));
-    });
-
-    // When mouse leaves the entire wrapper, revert to UNARRANGED default stack
-    document.querySelector('.cards_stack_wrapper').addEventListener('mouseleave', () => {
-        currentHoveredCard = null;
-        setDefaultStack();
-    });
-
-    // Initial setup: display cards in their NEW, UNARRANGED default state
-    setDefaultStack();
-});
+    // Handle window resize
+    let resizeTimer;
+    let wasMobile = isTabletOrMobile();
+    
+    function handleResize() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            const nowMobile = isTabletOrMobile();
+            // Only reinitialize if device type changed
+            if (wasMobile !== nowMobile) {
+                wasMobile = nowMobile;
+                if (nowMobile) {
+                    destroySlider();
+                    if (typeof jQuery !== 'undefined') {
+                        jQuery(function($) {
+                            if (typeof $.fn.slick !== 'undefined') {
+                                setTimeout(initMobileSlider, 100);
+                            }
+                        });
+                    }
+                } else {
+                    destroySlider();
+                    initCardStack();
+                }
+            }
+        }, 250);
+    }
+    
+    window.addEventListener('resize', handleResize);
+})();
 
 // Testimonial JS End
 

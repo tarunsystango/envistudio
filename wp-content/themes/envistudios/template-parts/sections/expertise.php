@@ -7,15 +7,15 @@
 ?>
 
 <section class="expertise section-padding" id="expertise" data-aos="fade-up">
-    <div class="container">
-       <div class="mb-12 sm:mb-16">
+    <div class="container mx-auto">
+       <div class="mb-12 px-4 2xl:px-0">
             <p class="section-label text-sm uppercase tracking-widest text-gray-400 mb-2">Expertise</p>
             <h2 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white">
                 <span class="text-yellow-400">Our Core</span> Expertise.
             </h2>
         </div>
 
-        <div class="" style="container mx-auto">
+        <div class="px-4 2xl:px-0" style="container mx-auto">
             <section class="expertise-section ">
                 <div class="list-item expertise-card  rounded-2xl p-8 sm:p-12 relative overflow-hidden group hover:bg-gray-750 hover:scale-105 transition-all duration-300 hover:border-yellow-400 border-2 border-transparent card-1" data-card="1">
                     <span class="text-xs uppercase tracking-widest text-yellow-400 font-semibold mb-5 block">Expertise</span>

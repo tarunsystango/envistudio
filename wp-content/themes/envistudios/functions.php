@@ -51,15 +51,15 @@ function envi_studios_scripts() {
     wp_enqueue_script('gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js', array(), '3.12.2', true);
     wp_enqueue_script('gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js', array('gsap'), '3.12.2', true);
     wp_enqueue_script('gsap-scrollto', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js', array('gsap'), '3.12.2', true);
-    wp_enqueue_script('gsap-scrollto', 'https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js', array('slick'), '1.9.0', true);
+    wp_enqueue_script('slick-js', 'https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js', array('jquery'), '1.9.0', true);
     
     // Enqueue AOS JavaScript
     wp_enqueue_script('aos-js', 'https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js', array(), '2.3.4', true);
     
 
     
-    // Enqueue main JavaScript
-    wp_enqueue_script('envi-studios-main', get_stylesheet_directory_uri() . '/assets/js/main.js', array(), '1.0.0', true);  
+    // Enqueue main JavaScript - depends on jQuery and Slick for testimonials slider
+    wp_enqueue_script('envi-studios-main', get_stylesheet_directory_uri() . '/assets/js/main.js', array('jquery', 'slick-js'), '1.0.0', true);  
     
     // Enqueue active menu script
     wp_enqueue_script('envi-studios-active-menu', get_stylesheet_directory_uri() . '/assets/js/active-menu.js', array(), '1.0.0', true);

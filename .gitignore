@@ -48,3 +48,6 @@
 #/wp-content/themes
 
 /local-xdebuginfo.php
+
+# Snyk Security Extension - AI Rules (auto-generated)
+.github/instructions/snyk_rules.instructions.md
